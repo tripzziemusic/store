@@ -1,0 +1,38 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "xXvT7XBirudr5k4r7oW4Q"
+uri = "file://artifacts/oko-brand/public/hero.png"
+type = "image"
+title = "skater low angle brutalist concrete"
+
+[[generated]]
+id = "3sJRb9PpMpfPpNIgOa9xF"
+uri = "file://artifacts/oko-brand/public/product-hoodie.png"
+type = "image"
+title = "oversized washed hoodie product shot"
+
+[[generated]]
+id = "iZvvcy3t7tr1D02KeyoO_"
+uri = "file://artifacts/oko-brand/public/product-pants.png"
+type = "image"
+title = "wide leg cargo pants product"
+
+[[generated]]
+id = "sLXBwQohr0sDYEhUF6aVl"
+uri = "file://artifacts/oko-brand/public/product-tee.png"
+type = "image"
+title = "distressed graphic tee product"
+
+[[generated]]
+id = "ozQOjDd279Li3P4A1djL1"
+uri = "file://artifacts/oko-brand/public/texture.png"
+type = "image"
+title = "organic cotton technical nylon texture"
+
+[[generated]]
+id = "RU-hKC9PXcLVAi5SE9xXD"
+uri = "file://artifacts/oko-brand/public/lookbook-1.png"
+type = "image"
+title = "warehouse rave motion blur"

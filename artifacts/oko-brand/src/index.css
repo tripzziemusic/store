@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Syne:wght@400..800&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+  --font-display: 'Syne', sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-marquee: marquee 25s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Base Theme - Dark by default for this brand */
+:root {
+  --background: 0 0% 4%; /* #0a0a0a */
+  --foreground: 60 10% 96%; /* #f5f5f0 */
+  --border: 0 0% 15%; /* #262626 */
+  
+  --card: 0 0% 7%; /* #121212 */
+  --card-foreground: 60 10% 96%;
+  --card-border: 0 0% 15%;
+  
+  --popover: 0 0% 7%;
+  --popover-foreground: 60 10% 96%;
+  --popover-border: 0 0% 15%;
+  
+  /* Electric Neon Yellow/Green */
+  --primary: 75 100% 50%; /* #ccff00 */
+  --primary-foreground: 0 0% 4%;
+  
+  /* Faded Olive / Earth tone */
+  --secondary: 85 12% 28%; /* #4a5240 */
+  --secondary-foreground: 60 10% 96%;
+  
+  --muted: 0 0% 15%;
+  --muted-foreground: 0 0% 60%;
+  
+  --accent: 0 0% 15%;
+  --accent-foreground: 60 10% 96%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 60 10% 96%;
+  
+  --input: 0 0% 15%;
+  --ring: 75 100% 50%;
+  
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: 'Space Mono', monospace;
+  --radius: 0rem; /* Brutalist - sharp edges */
+}
+
+.dark {
+  --background: 0 0% 4%;
+  --foreground: 60 10% 96%;
+  --border: 0 0% 15%;
+  
+  --card: 0 0% 7%;
+  --card-foreground: 60 10% 96%;
+  --card-border: 0 0% 15%;
+  
+  --popover: 0 0% 7%;
+  --popover-foreground: 60 10% 96%;
+  --popover-border: 0 0% 15%;
+  
+  --primary: 75 100% 50%;
+  --primary-foreground: 0 0% 4%;
+  
+  --secondary: 85 12% 28%;
+  --secondary-foreground: 60 10% 96%;
+  
+  --muted: 0 0% 15%;
+  --muted-foreground: 0 0% 60%;
+  
+  --accent: 0 0% 15%;
+  --accent-foreground: 60 10% 96%;
+  
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 60 10% 96%;
+  
+  --input: 0 0% 15%;
+  --ring: 75 100% 50%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground overflow-x-hidden selection:bg-primary selection:text-primary-foreground;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tighter uppercase;
+  }
+}
+
+.clip-text {
+  background: linear-gradient(to right, hsl(var(--foreground)), hsl(var(--muted-foreground)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1px hsl(var(--foreground));
+}
+
+.text-stroke-primary {
+  color: transparent;
+  -webkit-text-stroke: 1px hsl(var(--primary));
+}
+
+/* Noise overlay */
+.bg-noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
