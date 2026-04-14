@@ -32,7 +32,7 @@ export default function Navbar() {
           <nav className="hidden md:flex items-center gap-8">
             <a href="#collection" className="font-mono text-sm uppercase tracking-widest hover:text-primary transition-colors">Drop 01</a>
             <a href="#manifesto" className="font-mono text-sm uppercase tracking-widest hover:text-primary transition-colors">Ethos</a>
-            <a href="#lookbook" className="font-mono text-sm uppercase tracking-widest hover:text-primary transition-colors">Archive</a>
+            <Link href="/shop" className="font-mono text-sm uppercase tracking-widest hover:text-primary transition-colors">Shop All</Link>
           </nav>
 
           <div className="flex items-center gap-6">
@@ -57,7 +57,7 @@ export default function Navbar() {
         <nav className="flex flex-col gap-8 text-4xl font-display tracking-tighter uppercase">
           <a href="#collection" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors">Drop 01</a>
           <a href="#manifesto" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors">Ethos</a>
-          <a href="#lookbook" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors">Archive</a>
+          <Link href="/shop" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors">Shop All</Link>
           <div className="h-px w-full bg-border my-4" />
           <button className="flex items-center gap-4 hover:text-primary transition-colors text-left" onClick={() => setMobileMenuOpen(false)}>
             <span>Cart</span>

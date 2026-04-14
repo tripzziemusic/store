@@ -147,9 +147,9 @@ function FeaturedCollectionSection() {
             <div className="font-mono text-primary text-sm tracking-widest uppercase mb-4">[ 02. Drop 01 ]</div>
             <h2 className="text-5xl md:text-7xl font-display uppercase tracking-tighter">The Void <br/>Collection</h2>
           </div>
-          <button className="flex items-center gap-2 font-mono uppercase tracking-widest text-sm hover:text-primary transition-colors border-b border-foreground hover:border-primary pb-1">
+          <Link href="/shop" className="flex items-center gap-2 font-mono uppercase tracking-widest text-sm hover:text-primary transition-colors border-b border-foreground hover:border-primary pb-1">
             View Complete Archive <MoveRight size={16} />
-          </button>
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

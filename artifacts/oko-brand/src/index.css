@@ -72,8 +72,8 @@
   --popover-foreground: 60 10% 96%;
   --popover-border: 0 0% 15%;
   
-  /* Electric Neon Yellow/Green */
-  --primary: 75 100% 50%; /* #ccff00 */
+  /* White */
+  --primary: 0 0% 100%; /* #ffffff */
   --primary-foreground: 0 0% 4%;
   
   /* Faded Olive / Earth tone */
@@ -90,7 +90,7 @@
   --destructive-foreground: 60 10% 96%;
   
   --input: 0 0% 15%;
-  --ring: 75 100% 50%;
+  --ring: 0 0% 100%;
   
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: Georgia, serif;
@@ -111,7 +111,7 @@
   --popover-foreground: 60 10% 96%;
   --popover-border: 0 0% 15%;
   
-  --primary: 75 100% 50%;
+  --primary: 0 0% 100%;
   --primary-foreground: 0 0% 4%;
   
   --secondary: 85 12% 28%;
@@ -127,7 +127,7 @@
   --destructive-foreground: 60 10% 96%;
   
   --input: 0 0% 15%;
-  --ring: 75 100% 50%;
+  --ring: 0 0% 100%;
 }
 
 @layer base {
