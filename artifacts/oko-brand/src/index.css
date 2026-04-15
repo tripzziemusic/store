@@ -58,76 +58,44 @@
   100% { transform: translateX(-100%); }
 }
 
-/* Base Theme - Dark by default for this brand */
+/* Base Theme - Light */
 :root {
-  --background: 0 0% 4%; /* #0a0a0a */
-  --foreground: 60 10% 96%; /* #f5f5f0 */
-  --border: 0 0% 15%; /* #262626 */
+  --background: 0 0% 100%; /* #ffffff */
+  --foreground: 0 0% 0%; /* #000000 */
+  --border: 0 0% 82%; /* #d1d1d1 */
   
-  --card: 0 0% 7%; /* #121212 */
-  --card-foreground: 60 10% 96%;
-  --card-border: 0 0% 15%;
+  --card: 0 0% 96%; /* #f5f5f5 */
+  --card-foreground: 0 0% 0%;
+  --card-border: 0 0% 82%;
   
-  --popover: 0 0% 7%;
-  --popover-foreground: 60 10% 96%;
-  --popover-border: 0 0% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 0%;
+  --popover-border: 0 0% 82%;
   
-  /* White */
-  --primary: 0 0% 100%; /* #ffffff */
-  --primary-foreground: 0 0% 4%;
+  /* Black */
+  --primary: 0 0% 0%; /* #000000 */
+  --primary-foreground: 0 0% 100%; /* #ffffff */
   
   /* Faded Olive / Earth tone */
   --secondary: 85 12% 28%; /* #4a5240 */
   --secondary-foreground: 60 10% 96%;
   
-  --muted: 0 0% 15%;
-  --muted-foreground: 0 0% 60%;
+  --muted: 0 0% 93%; /* #ededed */
+  --muted-foreground: 0 0% 35%; /* #595959 */
   
-  --accent: 0 0% 15%;
-  --accent-foreground: 60 10% 96%;
+  --accent: 0 0% 93%;
+  --accent-foreground: 0 0% 0%;
   
   --destructive: 0 84% 60%;
-  --destructive-foreground: 60 10% 96%;
+  --destructive-foreground: 0 0% 100%;
   
-  --input: 0 0% 15%;
-  --ring: 0 0% 100%;
+  --input: 0 0% 82%;
+  --ring: 0 0% 0%;
   
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: Georgia, serif;
   --app-font-mono: 'Space Mono', monospace;
   --radius: 0rem; /* Brutalist - sharp edges */
-}
-
-.dark {
-  --background: 0 0% 4%;
-  --foreground: 60 10% 96%;
-  --border: 0 0% 15%;
-  
-  --card: 0 0% 7%;
-  --card-foreground: 60 10% 96%;
-  --card-border: 0 0% 15%;
-  
-  --popover: 0 0% 7%;
-  --popover-foreground: 60 10% 96%;
-  --popover-border: 0 0% 15%;
-  
-  --primary: 0 0% 100%;
-  --primary-foreground: 0 0% 4%;
-  
-  --secondary: 85 12% 28%;
-  --secondary-foreground: 60 10% 96%;
-  
-  --muted: 0 0% 15%;
-  --muted-foreground: 0 0% 60%;
-  
-  --accent: 0 0% 15%;
-  --accent-foreground: 60 10% 96%;
-  
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 60 10% 96%;
-  
-  --input: 0 0% 15%;
-  --ring: 0 0% 100%;
 }
 
 @layer base {

@@ -51,7 +51,7 @@ function HeroSection({ scrollYProgress }: { scrollYProgress: any }) {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-[15vw] md:text-[12rem] leading-[0.8] font-bold text-primary tracking-tighter mix-blend-difference"
+          className="text-[15vw] md:text-[12rem] leading-[0.8] font-bold text-white tracking-tighter"
         >
           öko
         </motion.h1>
@@ -72,7 +72,7 @@ function HeroSection({ scrollYProgress }: { scrollYProgress: any }) {
         >
           <a 
             href="#collection"
-            className="inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground font-mono uppercase tracking-widest text-sm font-bold hover:bg-white transition-colors"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-primary text-primary-foreground font-mono uppercase tracking-widest text-sm font-bold hover:opacity-80 transition-opacity"
           >
             Enter Drop 01 <ArrowRight size={16} />
           </a>
@@ -131,7 +131,7 @@ function ManifestoSection() {
           <span className="text-muted-foreground">The world is burning.</span> <br />
           <span className="text-foreground">That doesn't mean we have to wear trash.</span>
           <br /><br />
-          <span className="text-primary text-stroke-primary mix-blend-difference">öko</span> is the intersection of brutalist design and sustainable practice. Limited runs. Deadstock fabrics. Zero plastic packaging.
+          <span className="text-foreground font-bold">öko</span> is the intersection of brutalist design and sustainable practice. Limited runs. Deadstock fabrics. Zero plastic packaging.
         </motion.div>
       </div>
     </section>
@@ -275,7 +275,7 @@ function LookbookSection() {
         <h2 className="text-6xl md:text-8xl font-display uppercase tracking-tighter text-white drop-shadow-2xl">
           Night <br/>Shift
         </h2>
-        <p className="mt-4 font-mono uppercase tracking-widest text-primary font-bold">Campaign 01</p>
+        <p className="mt-4 font-mono uppercase tracking-widest text-white font-bold">Campaign 01</p>
       </div>
     </section>
   );
