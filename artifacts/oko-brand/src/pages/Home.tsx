@@ -16,7 +16,6 @@ export default function Home() {
   return (
     <main ref={containerRef} className="bg-background text-foreground overflow-hidden">
       <HeroSection scrollYProgress={scrollYProgress} />
-      <ManifestoSection />
       <FeaturedCollectionSection />
       <MaterialSection />
       <LookbookSection />
@@ -89,30 +88,6 @@ function HeroSection({ scrollYProgress }: { scrollYProgress: any }) {
 }
 
 
-function ManifestoSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-20%" });
-
-  return (
-    <section id="manifesto" className="py-32 md:py-48 px-6 bg-background">
-      <div className="container mx-auto max-w-5xl">
-        <div className="font-mono text-primary text-sm tracking-widest uppercase mb-12">[ 01. The Ethos ]</div>
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="text-4xl md:text-6xl lg:text-7xl font-display uppercase tracking-tighter leading-[0.9]"
-        >
-          <span className="text-muted-foreground">The world is burning.</span> <br />
-          <span className="text-foreground">That doesn't mean we have to wear trash.</span>
-          <br /><br />
-          <span className="text-foreground font-bold">öko</span> is the intersection of brutalist design and sustainable practice. Limited runs. Deadstock fabrics. Zero plastic packaging.
-        </motion.div>
-      </div>
-    </section>
-  );
-}
 
 function FeaturedCollectionSection() {
   return (
