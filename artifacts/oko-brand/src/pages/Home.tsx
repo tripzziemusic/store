@@ -16,7 +16,6 @@ export default function Home() {
   return (
     <main ref={containerRef} className="bg-background text-foreground overflow-hidden">
       <HeroSection scrollYProgress={scrollYProgress} />
-      <MarqueeSection />
       <ManifestoSection />
       <FeaturedCollectionSection />
       <MaterialSection />
@@ -89,29 +88,6 @@ function HeroSection({ scrollYProgress }: { scrollYProgress: any }) {
   );
 }
 
-function MarqueeSection() {
-  return (
-    <div className="w-full py-6 bg-primary text-primary-foreground overflow-hidden flex whitespace-nowrap border-y border-transparent">
-      <div className="animate-marquee flex gap-12 items-center font-display text-4xl uppercase tracking-tighter font-bold">
-        <span>No Greenwashing</span>
-        <span className="opacity-50">///</span>
-        <span>Just Good Shit</span>
-        <span className="opacity-50">///</span>
-        <span>100% Organic</span>
-        <span className="opacity-50">///</span>
-        <span>Recycled Synthetics</span>
-        <span className="opacity-50">///</span>
-        <span>No Greenwashing</span>
-        <span className="opacity-50">///</span>
-        <span>Just Good Shit</span>
-        <span className="opacity-50">///</span>
-        <span>100% Organic</span>
-        <span className="opacity-50">///</span>
-        <span>Recycled Synthetics</span>
-      </div>
-    </div>
-  );
-}
 
 function ManifestoSection() {
   const ref = useRef(null);
