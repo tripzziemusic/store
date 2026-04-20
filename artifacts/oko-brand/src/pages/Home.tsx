@@ -1,13 +1,9 @@
-import { useRef, useEffect } from "react";
+import { useRef, useState } from "react";
 import { Link } from "wouter";
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { ArrowRight, MoveRight } from "lucide-react";
-
-const products = [
-  { id: 1, name: "Void Hoodie", price: "$120", image: "/product-hoodie.png", tag: "Heavyweight 400gsm" },
-  { id: 2, name: "Parachute Cargos", price: "$145", image: "/product-pants.png", tag: "Recycled Nylon" },
-  { id: 3, name: "Concrete Tee", price: "$65", image: "/product-tee.png", tag: "Organic Cotton" },
-];
+import { useListProducts, Product } from "@workspace/api-client-react";
+import { useCart } from "@/context/CartContext";
 
 export default function Home() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -87,9 +83,10 @@ function HeroSection({ scrollYProgress }: { scrollYProgress: any }) {
   );
 }
 
-
-
 function FeaturedCollectionSection() {
+  const { data: products, isLoading } = useListProducts();
+  const featured = products?.slice(0, 3) || [];
+
   return (
     <section id="collection" className="py-24 px-6 bg-card border-t border-border">
       <div className="container mx-auto">
@@ -104,18 +101,35 @@ function FeaturedCollectionSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {products.map((product, i) => (
-            <ProductCard key={product.id} product={product} index={i} />
-          ))}
+          {isLoading ? (
+            Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="animate-pulse">
+                <div className="aspect-[3/4] bg-border mb-6" />
+                <div className="h-8 bg-border w-2/3 mb-2" />
+                <div className="h-4 bg-border w-1/3" />
+              </div>
+            ))
+          ) : (
+            featured.map((product, i) => (
+              <ProductCard key={product.id} product={product} index={i} />
+            ))
+          )}
         </div>
       </div>
     </section>
   );
 }
 
-function ProductCard({ product, index }: { product: any, index: number }) {
+function ProductCard({ product, index }: { product: Product, index: number }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-10%" });
+  const { addToCart } = useCart();
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const size = product.sizes.length > 0 ? product.sizes[0] : "OS";
+    addToCart(product, size);
+  };
 
   return (
     <motion.div
@@ -123,24 +137,35 @@ function ProductCard({ product, index }: { product: any, index: number }) {
       initial={{ opacity: 0, y: 50 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
       transition={{ duration: 0.6, delay: index * 0.2 }}
-      className="group cursor-pointer"
+      className="group cursor-pointer relative"
     >
       <div className="relative aspect-[3/4] bg-muted mb-6 overflow-hidden">
-        <img 
-          src={product.image} 
-          alt={product.name}
-          className="w-full h-full object-cover object-center mix-blend-luminosity opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-        />
+        {product.image && (
+          <img 
+            src={product.image} 
+            alt={product.name}
+            className="w-full h-full object-cover object-center mix-blend-luminosity opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          />
+        )}
         <div className="absolute top-4 left-4 bg-background/80 backdrop-blur px-3 py-1 font-mono text-xs uppercase tracking-widest">
           {product.tag}
+        </div>
+        
+        <div className="absolute inset-x-0 bottom-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-t from-background/90 to-transparent">
+          <button 
+            onClick={handleAddToCart}
+            className="w-full py-3 bg-primary text-primary-foreground font-mono text-xs uppercase tracking-widest hover:bg-foreground transition-colors"
+          >
+            Add to Cart
+          </button>
         </div>
       </div>
       <div className="flex justify-between items-start">
         <div>
           <h3 className="font-display text-2xl uppercase tracking-tighter">{product.name}</h3>
-          <p className="font-mono text-sm text-muted-foreground mt-1">Sizes: S, M, L, XL</p>
+          <p className="font-mono text-sm text-muted-foreground mt-1">Sizes: {product.sizes.join(", ")}</p>
         </div>
-        <div className="font-mono text-lg">{product.price}</div>
+        <div className="font-mono text-lg">${product.price.toFixed(2)}</div>
       </div>
     </motion.div>
   );
@@ -190,7 +215,6 @@ function MaterialSection() {
               alt="Fabric texture detail" 
               className="w-full h-full object-cover"
             />
-            {/* Scannable markers for aesthetics */}
             <div className="absolute top-4 right-4 w-4 h-4 border-t border-r border-primary" />
             <div className="absolute bottom-4 left-4 w-4 h-4 border-b border-l border-primary" />
             <div className="absolute top-4 left-4 font-mono text-xs text-primary">SCAN_001</div>

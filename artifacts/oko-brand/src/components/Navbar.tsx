@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { Menu, X, ShoppingBag } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useCart } from "@/context/CartContext";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { cartCount } = useCart();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -30,16 +32,20 @@ export default function Navbar() {
 
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8">
-            <a href="#collection" className="font-mono text-sm uppercase tracking-widest hover:text-primary transition-colors">Drop 01</a>
-            <a href="#manifesto" className="font-mono text-sm uppercase tracking-widest hover:text-primary transition-colors">Ethos</a>
+            <Link href="/" className="font-mono text-sm uppercase tracking-widest hover:text-primary transition-colors">Home</Link>
             <Link href="/shop" className="font-mono text-sm uppercase tracking-widest hover:text-primary transition-colors">Shop All</Link>
+            <Link href="/admin" className="font-mono text-sm uppercase tracking-widest hover:text-primary transition-colors">Admin</Link>
           </nav>
 
           <div className="flex items-center gap-6">
-            <button className="hidden md:flex items-center gap-2 font-mono text-sm uppercase tracking-widest hover:text-primary transition-colors">
+            <Link href="/checkout" className="hidden md:flex items-center gap-2 font-mono text-sm uppercase tracking-widest hover:text-primary transition-colors">
               <span>Cart</span>
-              <span className="w-5 h-5 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">2</span>
-            </button>
+              {cartCount > 0 && (
+                <span className="w-5 h-5 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-xs font-bold">
+                  {cartCount}
+                </span>
+              )}
+            </Link>
             <button className="md:hidden relative z-50 text-foreground" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
               {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
@@ -55,14 +61,18 @@ export default function Navbar() {
         )}
       >
         <nav className="flex flex-col gap-8 text-4xl font-display tracking-tighter uppercase">
-          <a href="#collection" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors">Drop 01</a>
-          <a href="#manifesto" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors">Ethos</a>
+          <Link href="/" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors">Home</Link>
           <Link href="/shop" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors">Shop All</Link>
+          <Link href="/admin" onClick={() => setMobileMenuOpen(false)} className="hover:text-primary transition-colors">Admin</Link>
           <div className="h-px w-full bg-border my-4" />
-          <button className="flex items-center gap-4 hover:text-primary transition-colors text-left" onClick={() => setMobileMenuOpen(false)}>
+          <Link href="/checkout" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-4 hover:text-primary transition-colors text-left">
             <span>Cart</span>
-            <span className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-lg font-bold">2</span>
-          </button>
+            {cartCount > 0 && (
+              <span className="w-8 h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-lg font-bold">
+                {cartCount}
+              </span>
+            )}
+          </Link>
         </nav>
       </div>
     </>
