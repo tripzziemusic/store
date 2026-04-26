@@ -54,3 +54,6 @@ externalPort = 3001
 [[ports]]
 localPort = 20818
 externalPort = 4200
+
+[nix]
+packages = ["zip"]
